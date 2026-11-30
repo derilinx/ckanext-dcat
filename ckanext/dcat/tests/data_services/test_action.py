@@ -24,10 +24,11 @@ class TestDataServices:
 
     def test_data_service_fields(self):
 
-        dataset = factories.Dataset()
+        org = factories.Organization()
+        dataset = factories.Dataset(owner_org=org["id"])
 
         data_service = factories.Dataset(
-            type="data_service", serves_dataset=[dataset["id"]]
+            type="data_service", owner_org=org["id"], serves_dataset=[dataset["id"]]
         )
 
         dataset_dict = helpers.call_action("package_show", id=dataset["id"])
@@ -38,6 +39,7 @@ class TestDataServices:
             {
                 "id": data_service["id"],
                 "name": data_service["name"],
+                "owner_org": org["id"],
                 "title": data_service["title"],
                 "type": data_service["type"],
             }
@@ -46,6 +48,7 @@ class TestDataServices:
             {
                 "id": dataset["id"],
                 "name": dataset["name"],
+                "owner_org": org["id"],
                 "title": dataset["title"],
                 "type": dataset["type"],
             }
@@ -53,11 +56,14 @@ class TestDataServices:
 
     def test_data_service_multiple_datasets(self):
 
-        dataset1 = factories.Dataset()
-        dataset2 = factories.Dataset()
+        org = factories.Organization()
+        dataset1 = factories.Dataset(owner_org=org["id"])
+        dataset2 = factories.Dataset(owner_org=org["id"])
 
         data_service = factories.Dataset(
-            type="data_service", serves_dataset=[dataset1["id"], dataset2["id"]]
+            type="data_service",
+            owner_org=org["id"],
+            serves_dataset=[dataset1["id"], dataset2["id"]],
         )
 
         dataset_dict = helpers.call_action("package_show", id=dataset1["id"])
@@ -68,6 +74,7 @@ class TestDataServices:
             {
                 "id": data_service["id"],
                 "name": data_service["name"],
+                "owner_org": org["id"],
                 "title": data_service["title"],
                 "type": data_service["type"],
             }
@@ -79,12 +86,14 @@ class TestDataServices:
                 {
                     "id": dataset1["id"],
                     "name": dataset1["name"],
+                    "owner_org": org["id"],
                     "title": dataset1["title"],
                     "type": dataset1["type"],
                 },
                 {
                     "id": dataset2["id"],
                     "name": dataset2["name"],
+                    "owner_org": org["id"],
                     "title": dataset2["title"],
                     "type": dataset2["type"],
                 },
@@ -98,10 +107,12 @@ class TestDataServices:
         # User does not belong to the organization
         org = factories.Organization()
         dataset1 = factories.Dataset(owner_org=org["id"], private=True)
-        dataset2 = factories.Dataset()
+        dataset2 = factories.Dataset(owner_org=org["id"])
 
         data_service = factories.Dataset(
-            type="data_service", serves_dataset=[dataset1["id"], dataset2["id"]]
+            type="data_service",
+            owner_org=org["id"],
+            serves_dataset=[dataset1["id"], dataset2["id"]],
         )
 
         # User can only see one served dataset
@@ -114,6 +125,7 @@ class TestDataServices:
             {
                 "id": dataset2["id"],
                 "name": dataset2["name"],
+                "owner_org": org["id"],
                 "title": dataset2["title"],
                 "type": dataset2["type"],
             },
@@ -132,12 +144,14 @@ class TestDataServices:
                 {
                     "id": dataset1["id"],
                     "name": dataset1["name"],
+                    "owner_org": org["id"],
                     "title": dataset1["title"],
                     "type": dataset1["type"],
                 },
                 {
                     "id": dataset2["id"],
                     "name": dataset2["name"],
+                    "owner_org": org["id"],
                     "title": dataset2["title"],
                     "type": dataset2["type"],
                 },
@@ -150,7 +164,7 @@ class TestDataServices:
         sysadmin = factories.Sysadmin()
         # User does not belong to the organization
         org = factories.Organization()
-        dataset = factories.Dataset()
+        dataset = factories.Dataset(owner_org=org["id"])
 
         data_service = factories.Dataset(
             type="data_service",
@@ -176,6 +190,7 @@ class TestDataServices:
             {
                 "id": data_service["id"],
                 "name": data_service["name"],
+                "owner_org": org["id"],
                 "title": data_service["title"],
                 "type": data_service["type"],
             }
@@ -183,13 +198,14 @@ class TestDataServices:
 
     def test_data_service_multiple_data_services(self):
 
-        dataset = factories.Dataset()
+        org = factories.Organization()
+        dataset = factories.Dataset(owner_org=org["id"])
 
         data_service1 = factories.Dataset(
-            type="data_service", serves_dataset=[dataset["id"]]
+            type="data_service", owner_org=org["id"], serves_dataset=[dataset["id"]]
         )
         data_service2 = factories.Dataset(
-            type="data_service", serves_dataset=[dataset["id"]]
+            type="data_service", owner_org=org["id"], serves_dataset=[dataset["id"]]
         )
 
         dataset_dict = helpers.call_action("package_show", id=dataset["id"])
@@ -199,12 +215,14 @@ class TestDataServices:
                 {
                     "id": data_service1["id"],
                     "name": data_service1["name"],
+                    "owner_org": org["id"],
                     "title": data_service1["title"],
                     "type": data_service1["type"],
                 },
                 {
                     "id": data_service2["id"],
                     "name": data_service2["name"],
+                    "owner_org": org["id"],
                     "title": data_service2["title"],
                     "type": data_service2["type"],
                 },
@@ -214,11 +232,14 @@ class TestDataServices:
 
     def test_data_service_delete_dataset(self):
 
-        dataset1 = factories.Dataset()
-        dataset2 = factories.Dataset()
+        org = factories.Organization()
+        dataset1 = factories.Dataset(owner_org=org["id"])
+        dataset2 = factories.Dataset(owner_org=org["id"])
 
         data_service = factories.Dataset(
-            type="data_service", serves_dataset=[dataset1["id"], dataset2["id"]]
+            type="data_service",
+            owner_org=org["id"],
+            serves_dataset=[dataset1["id"], dataset2["id"]],
         )
 
         data_service_dict = helpers.call_action("package_show", id=data_service["id"])
@@ -230,12 +251,14 @@ class TestDataServices:
                 {
                     "id": dataset1["id"],
                     "name": dataset1["name"],
+                    "owner_org": org["id"],
                     "title": dataset1["title"],
                     "type": dataset1["type"],
                 },
                 {
                     "id": dataset2["id"],
                     "name": dataset2["name"],
+                    "owner_org": org["id"],
                     "title": dataset2["title"],
                     "type": dataset2["type"],
                 },
@@ -252,6 +275,7 @@ class TestDataServices:
             {
                 "id": dataset2["id"],
                 "name": dataset2["name"],
+                "owner_org": org["id"],
                 "title": dataset2["title"],
                 "type": dataset2["type"],
             },
@@ -259,10 +283,11 @@ class TestDataServices:
 
     def test_data_service_round_trip(self):
 
-        dataset = factories.Dataset()
+        org = factories.Organization()
+        dataset = factories.Dataset(owner_org=org["id"])
 
         data_service = factories.Dataset(
-            type="data_service", serves_dataset=[dataset["id"]]
+            type="data_service", owner_org=org["id"], serves_dataset=[dataset["id"]]
         )
 
         data_service_dict = helpers.call_action("package_show", id=data_service["id"])
