@@ -287,6 +287,9 @@ def _add_served_datasets_details(data_service_dict, context):
                     "title": dataset_dict["title"],
                     "type": dataset_dict["type"],
                     "owner_org": dataset_dict.get("owner_org"),
+                    "notes": dataset_dict.get("notes", ""),
+                    "notes_translated": dataset_dict.get("notes_translated") or {},
+
                 }
             )
         except (toolkit.ObjectNotFound, toolkit.NotAuthorized):
@@ -309,6 +312,8 @@ def _add_data_services_details(
                 "title": data_service["title"],
                 "type": data_service["type"],
                 "owner_org": data_service.get("owner_org"),
+                "notes": data_service.get("notes", ""),
+                "notes_translated": data_service.get("notes_translated") or {},
             }
         )
     return dataset_dict
