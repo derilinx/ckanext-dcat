@@ -203,6 +203,14 @@ class EuropeanDCATAP3Profile(EuropeanDCATAP2Profile, EuropeanDCATAPSchemingProfi
 
         # Data Service
         if data_service:
+
+            # License
+            if license := dataset_dict.get("license_url", dataset_dict.get("license_id")):
+                license_ref = URIRefOrLiteral(license)
+                self.g.add((license_ref, RDF.type, DCT.LicenseDocument))
+                self.g.add((dataset_ref, DCT.license, license_ref))
+
+
             for dataset_id in dataset_dict.get("serves_dataset", []):
                 self.g.add(
                     (
