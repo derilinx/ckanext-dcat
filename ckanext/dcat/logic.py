@@ -280,15 +280,19 @@ def _add_served_datasets_details(data_service_dict, context):
                 {"user": context.get("user")}, {"id": served_dataset_id}
             )
             # TODO: choose what to include
-            data_service_dict["served_datasets"].append(
-                {
-                    "id": dataset_dict["id"],
-                    "name": dataset_dict["name"],
-                    "title": dataset_dict["title"],
-                    "type": dataset_dict["type"],
-                    "owner_org": dataset_dict.get("owner_org"),
-                }
-            )
+            served_dataset = {
+                "id": dataset_dict["id"],
+                "name": dataset_dict["name"],
+                "title": dataset_dict["title"],
+                "type": dataset_dict["type"],
+                "owner_org": dataset_dict.get("owner_org"),
+                "notes": dataset_dict.get("notes", ""),
+            }
+            if "notes_translated" in dataset_dict:
+                served_dataset["notes_translated"] = dataset_dict.get("notes_translated") or {}
+
+            data_service_dict["served_datasets"].append(served_dataset)
+
         except (toolkit.ObjectNotFound, toolkit.NotAuthorized):
             pass
 
@@ -302,15 +306,18 @@ def _add_data_services_details(
     dataset_dict["data_services"] = []
     for data_service in data_services:
         # TODO: choose what to include
-        dataset_dict["data_services"].append(
-            {
-                "id": data_service["id"],
-                "name": data_service["name"],
-                "title": data_service["title"],
-                "type": data_service["type"],
-                "owner_org": data_service.get("owner_org"),
-            }
-        )
+        data_service_dict = {
+            "id": data_service["id"],
+            "name": data_service["name"],
+            "title": data_service["title"],
+            "type": data_service["type"],
+            "owner_org": data_service.get("owner_org"),
+        }
+
+        if "notes_translated" in data_service:
+            data_service_dict["notes_translated"] = data_service.get("notes_translated") or {}
+
+        dataset_dict["data_services"].append(data_service_dict)
     return dataset_dict
 
 
