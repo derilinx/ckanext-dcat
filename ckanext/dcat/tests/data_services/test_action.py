@@ -39,6 +39,7 @@ class TestDataServices:
             {
                 "id": data_service["id"],
                 "name": data_service["name"],
+                "notes": data_service["notes"],
                 "owner_org": org["id"],
                 "title": data_service["title"],
                 "type": data_service["type"],
@@ -48,6 +49,7 @@ class TestDataServices:
             {
                 "id": dataset["id"],
                 "name": dataset["name"],
+                "notes": dataset["notes"],
                 "owner_org": org["id"],
                 "title": dataset["title"],
                 "type": dataset["type"],
@@ -74,6 +76,7 @@ class TestDataServices:
             {
                 "id": data_service["id"],
                 "name": data_service["name"],
+                "notes": data_service["notes"],
                 "owner_org": org["id"],
                 "title": data_service["title"],
                 "type": data_service["type"],
@@ -86,6 +89,7 @@ class TestDataServices:
                 {
                     "id": dataset1["id"],
                     "name": dataset1["name"],
+                    "notes": dataset1["notes"],
                     "owner_org": org["id"],
                     "title": dataset1["title"],
                     "type": dataset1["type"],
@@ -93,6 +97,7 @@ class TestDataServices:
                 {
                     "id": dataset2["id"],
                     "name": dataset2["name"],
+                    "notes": dataset2["notes"],
                     "owner_org": org["id"],
                     "title": dataset2["title"],
                     "type": dataset2["type"],
@@ -125,6 +130,7 @@ class TestDataServices:
             {
                 "id": dataset2["id"],
                 "name": dataset2["name"],
+                "notes": dataset2["notes"],
                 "owner_org": org["id"],
                 "title": dataset2["title"],
                 "type": dataset2["type"],
@@ -144,6 +150,7 @@ class TestDataServices:
                 {
                     "id": dataset1["id"],
                     "name": dataset1["name"],
+                    "notes": dataset1["notes"],
                     "owner_org": org["id"],
                     "title": dataset1["title"],
                     "type": dataset1["type"],
@@ -151,6 +158,7 @@ class TestDataServices:
                 {
                     "id": dataset2["id"],
                     "name": dataset2["name"],
+                    "notes": dataset2["notes"],
                     "owner_org": org["id"],
                     "title": dataset2["title"],
                     "type": dataset2["type"],
@@ -190,6 +198,7 @@ class TestDataServices:
             {
                 "id": data_service["id"],
                 "name": data_service["name"],
+                "notes": data_service["notes"],
                 "owner_org": org["id"],
                 "title": data_service["title"],
                 "type": data_service["type"],
@@ -215,6 +224,7 @@ class TestDataServices:
                 {
                     "id": data_service1["id"],
                     "name": data_service1["name"],
+                    "notes": data_service1["notes"],
                     "owner_org": org["id"],
                     "title": data_service1["title"],
                     "type": data_service1["type"],
@@ -222,6 +232,7 @@ class TestDataServices:
                 {
                     "id": data_service2["id"],
                     "name": data_service2["name"],
+                    "notes": data_service2["notes"],
                     "owner_org": org["id"],
                     "title": data_service2["title"],
                     "type": data_service2["type"],
@@ -251,6 +262,7 @@ class TestDataServices:
                 {
                     "id": dataset1["id"],
                     "name": dataset1["name"],
+                    "notes": dataset1["notes"],
                     "owner_org": org["id"],
                     "title": dataset1["title"],
                     "type": dataset1["type"],
@@ -258,6 +270,7 @@ class TestDataServices:
                 {
                     "id": dataset2["id"],
                     "name": dataset2["name"],
+                    "notes": dataset2["notes"],
                     "owner_org": org["id"],
                     "title": dataset2["title"],
                     "type": dataset2["type"],
@@ -275,6 +288,7 @@ class TestDataServices:
             {
                 "id": dataset2["id"],
                 "name": dataset2["name"],
+                "notes": dataset2["notes"],
                 "owner_org": org["id"],
                 "title": dataset2["title"],
                 "type": dataset2["type"],

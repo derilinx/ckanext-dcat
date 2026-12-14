@@ -313,6 +313,7 @@ def _add_data_services_details(
         data_service_dict = {
             "id": data_service["id"],
             "name": data_service["name"],
+            "notes": data_service["notes"],
             "title": data_service["title"],
             "type": data_service["type"],
             "owner_org": data_service.get("owner_org"),
