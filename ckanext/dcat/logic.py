@@ -256,7 +256,11 @@ def package_delete(
     """
     dataset_id = toolkit.get_or_bust(data_dict, "id")
 
-    up_func(context, data_dict)
+    try:
+        up_func(context, data_dict)
+    except toolkit.ObjectNotFound:
+        # Dataset might have already been deleted
+        pass
 
     data_services = _check_data_services(dataset_id, context)
     for data_service in data_services:
