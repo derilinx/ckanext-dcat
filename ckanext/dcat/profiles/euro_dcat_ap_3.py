@@ -3,6 +3,7 @@ from rdflib import Literal, BNode, URIRef
 from ckanext.dcat.profiles import (
     DCT,
     DCAT,
+    DCT,
     XSD,
     SKOS,
     ADMS,
@@ -133,6 +134,10 @@ class EuropeanDCATAP3Profile(EuropeanDCATAP2Profile, EuropeanDCATAPSchemingProfi
             ("has_version", DCAT.hasVersion, None, URIRefOrLiteral),
         ]
         self._add_list_triples_from_dict(dataset_dict, dataset_ref, items)
+
+        # Remove dct.type from License
+        for subject, predicate, object in self.g.triples((None, DCT.license, None)):
+            self.g.remove((object, DCT.type, None))
 
         # byteSize decimal -> nonNegativeInteger
         for subject, predicate, object in self.g.triples((None, DCAT.byteSize, None)):

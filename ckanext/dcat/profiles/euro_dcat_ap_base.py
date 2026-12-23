@@ -707,6 +707,23 @@ class BaseEuropeanDCATAPProfile(RDFProfile):
             license_ref = URIRefOrLiteral(resource_license_fallback)
             g.add((license_ref, RDF.type, DCT.LicenseDocument))
             g.add((distribution, DCT.license, license_ref))
+            g.add(
+                (
+                    list(g.objects(distribution, DCT.license))[0],
+                    RDF.type,
+                    DCT.LicenseDocument
+                )
+            )
+
+            # TODO: add an actual field to manage this
+            if (distribution, DCT.license, None) in g:
+                g.add(
+                    (
+                        list(g.objects(distribution, DCT.license))[0],
+                        DCT.type,
+                        URIRef("http://purl.org/adms/licencetype/UnknownIPR")
+                    )
+                )
 
         # Format
         mimetype = resource_dict.get('mimetype')
