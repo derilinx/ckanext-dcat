@@ -715,16 +715,15 @@ class BaseEuropeanDCATAPProfile(RDFProfile):
                 )
             )
 
-            # TODO: add an actual field to manage this
-            if (distribution, DCT.license, None) in g:
-                g.add(
-                    (
-                        list(g.objects(distribution, DCT.license))[0],
-                        DCT.type,
-                        URIRef("http://purl.org/adms/licencetype/UnknownIPR")
-                    )
+        # TODO: add an actual field to manage this
+        if (distribution, DCT.license, None) in g:
+            g.add(
+                (
+                    list(g.objects(distribution, DCT.license))[0],
+                    DCT.type,
+                    URIRef("http://purl.org/adms/licencetype/UnknownIPR")
                 )
-
+            )
         # Format
         mimetype = resource_dict.get('mimetype')
         fmt = resource_dict.get('format')
