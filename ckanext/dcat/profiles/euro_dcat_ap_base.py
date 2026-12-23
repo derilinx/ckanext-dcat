@@ -206,7 +206,7 @@ class BaseEuropeanDCATAPProfile(RDFProfile):
                 src_data = self._extract_catalog_dict(catalog_src)
                 dataset_dict["extras"].extend(src_data)
 
-        
+
         homepage = self._object_value(dataset_ref, FOAF.homepage)
         if homepage:
             dataset_dict["extras"].append(
@@ -650,15 +650,6 @@ class BaseEuropeanDCATAPProfile(RDFProfile):
                         distribution,
                         DCT.license,
                         URIRefOrLiteral(resource_license_fallback),
-                    )
-                )
-            # TODO: add an actual field to manage this
-            if (distribution, DCT.license, None) in g:
-                g.add(
-                    (
-                        list(g.objects(distribution, DCT.license))[0],
-                        DCT.type,
-                        URIRef("http://purl.org/adms/licencetype/UnknownIPR")
                     )
                 )
 
